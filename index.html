@@ -96,11 +96,12 @@ That's what I'VE been saying!!!</textarea>
         <button style="--col: #a10000" onclick="openPopup('help')" id="helpBtn">Help!</button>
         <button style="--col: #a1a100" onclick="openPopup('about')" id="aboutBtn">About</button>
         <button style="--col: #626262" onclick="openPopup('format')" id="formatsBtn">Edit Formats</button>
+        <button style="--col: #416600" onclick="openPopup('recover')" id="formatsBtn">Auto Saves</button>
       </div>
       <div style="text-align: right;">
-        <button style="--col: #008141" onclick="openPopup('recover')" id="formatsBtn">Auto Saves</button>
-        <button style="--col: #008282" onclick="openPopup('copy')" id="copyBtn">Copy Output</button>
-        <button style="--col: #005682" onclick="openPopup('image'); generateImage()" id="copyBtn">Save as Image</button>
+        <button style="--col: #008141" onclick="openPopup('copy')" id="copyBtn">Copy Output</button>
+        <button style="--col: #008282" onclick="openPopup('image'); generateImage()" id="copyBtn">Save as Image</button>
+        <button style="--col: #005682" onclick="openPopup('writer'); startWriter()" id="copyBtn">Open PesterMaker Web</button>
       </div>
     </div>
 
@@ -428,6 +429,7 @@ That's what I'VE been saying!!!</textarea>
         </div>
       </div>
 
+
       <div id="image">
         <h1>Download Output as Image</h1>
         <div style="text-align: center;">
@@ -439,8 +441,63 @@ That's what I'VE been saying!!!</textarea>
       </div>
 
 
+      <div id="writer">
+        <div style="display: flex; align-items: stretch; height: 100vh;">
+          <div id="writerHelp">
+            <h1>PesterMaker Web (BETA)</h1>
+            <button onclick="closePopup(); closeWriter()">Return to HS5+</button>
+            <h2>What is this?</h2>
+            <p>PesterMakerWeb is a browser tool based off of <a href="https://voft-dubs.itch.io/pestermaker">PesterMaker</a>, originally by EtchJetty and Melanie DM Archer. The intention of this tool is for it to be screen recorded while the user goes through each line of dialogue, after which it can be edited into a full video such as a MSPFA let’s read.</p>
+            <p>Formatting and image/video insertion can be done by writing HTML tags and elements into HS5+ directly.</p>
+
+            <h2>Customisation</h2>
+            <label>Set Font Family</label> <input 
+              onkeyup="setWContentStyle('font-family', this.value)" 
+              type="text" value="Courier New">
+            <label>Set Font Weight</label> <input 
+              onkeyup="setWContentStyle('font-weight', this.value)" 
+              type="text" value="bold">
+            <label>Set Font Size</label> <input 
+              onkeyup="setWContentStyle('font-size', this.value + `px`)" 
+              type="text" value="24"> 
+            <label>Set Padding</label> <input 
+              onkeyup="setWContentStyle('padding', this.value.replace(/(\d+)/g, `$1px`))" 
+              type="text" value="64">
+            <label>Set Background Color</label> <input 
+              onchange="setWContentStyle('background-color', this.value, `writer`)" 
+              type="color" value="#808080">
+            <label>Set Text Background Color</label> <input 
+              onchange="setWContentStyle('background-color', this.value); setWContentStyle('background-color', this.value, `writerContentWrap`)" 
+              type="color" value="#FFFFFF">
+            <label>Upload Alternate Overlay</label> <input 
+              onchange="updateOverlay(event)" 
+              type="file" id="writerOverlayUserFile" name="avatar" accept="image/*">
+            <br>
+            <br>
+            <div>Current Text Speed: <b><div id="speedShow"></div></b></div>
+
+            <h2>Controls</h2>
+            <div><kbd>Esc</kbd> - Open/Close Menu</div>
+            <div><kbd>F11</kbd> - Fullscreen</div>
+            <div><kbd>▲</kbd> - Show All Lines</div>
+            <div><kbd>▼</kbd> - Hide All Lines</div>
+            <div><kbd>►</kbd> - Show Next Line</div>
+            <div><kbd>◄</kbd> - Hide Current Line</div>
+            <div><kbd>0</kbd> to <kbd>9</kbd> - Set typing speed</div>
+          </div>
+          <div id="writerContentWrap">
+            <img src="./writer/pesterlog.png" id="writerOverlay">
+            <div id="writerContent">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+
     </div>
 
+    <script src="./pesterwriter.js"></script>
     <script src="./homestuck6.js"></script>
   </body>
 </html>

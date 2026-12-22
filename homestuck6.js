@@ -299,6 +299,42 @@ let outputStyles = [
     }
   },
   {
+    name: "cohost",
+    title: "HTML Pure",
+
+    display: {
+      para: [`<p>`, `</p>`],
+      log: [`<div style='background: #eeeeee; padding: 12px 5%; font-family: Courier New, Courier, monospace; font-weight: bold; line-height: 1.2em; border: 1px dashed gray; font-size: 14px;text-align: left;'>`, `</div>`],
+      color: [`<span style="font-family: Courier New, Courier, monospace; font-weight: bold; color: #%COLOR%">`, `</span>`],
+      colorPlain: [`<span style="color: #%COLOR%">`, `</span>`],
+      
+    },
+    copy: {
+      para: [`<p>`, `</p>`],
+      log: [`<div style='background: #eeeeee; padding: 12px 5%; font-family: Courier New, Courier, monospace; font-weight: bold; line-height: 1.2em; border: 1px dashed gray; font-size: 14px;text-align: left;'>`, `</div>`],
+      color: [`<span style="font-family: Courier New, Courier, monospace; font-weight: bold; color: #%COLOR%">`, `</span>`],
+      colorPlain: [`<span style="color: #%COLOR%">`, `</span>`],
+      
+    }
+  },
+  {
+    name: "basic",
+    title: "HTML Classed",
+
+    display: {
+      para: [`<p>`, `</p>`],
+      log: [`<p class="spoiler">`, `</p>`],
+      color: [`<span class="%CLASS%" style="color: #%COLOR%">`, `</span>`],
+      lineStart: ` `,
+    },
+    copy: {
+      para: [`<p>`, `</p>`],
+      log: [`<p class="spoiler">`, `</p>`],
+      color: [`<span class="%CLASS%" style="color: #%COLOR%">`, `</span>`],
+      lineStart: ` `,
+    },
+  },
+  {
     name: "discord",
     title: "Discord ANSI",
 
@@ -327,59 +363,6 @@ let outputStyles = [
       ],
       markdown: []
     }
-  },
-  {
-    name: "tumblr",
-    title: "Tumblr",
-
-    display: {
-      para: [`<p>`, `</p>`],
-      log: [`<p class="npf_chat"><b>`, `</b></p>`],
-      color: [`<span style="color: #%COLOR%">`, `</span>`],
-      
-    },
-    copy: {
-      para: [`<p>`, `</p>`],
-      log: [`<p class="npf_chat"><b>`, `</b></p>`],
-      color: [`<span style="color: #%COLOR%">`, `</span>`],
-      
-    }
-  },
-  {
-    name: "cohost",
-    title: "Cohost / Plain HTML",
-
-    display: {
-      para: [`<p>`, `</p>`],
-      log: [`<div style='background: #eeeeee; padding: 12px 5%; font-family: Courier New, Courier, monospace; font-weight: bold; line-height: 1.2em; border: 1px dashed gray; font-size: 14px;text-align: left;'>`, `</div>`],
-      color: [`<span style="font-family: Courier New, Courier, monospace; font-weight: bold; color: #%COLOR%">`, `</span>`],
-      colorPlain: [`<span style="color: #%COLOR%">`, `</span>`],
-      
-    },
-    copy: {
-      para: [`<p>`, `</p>`],
-      log: [`<div style='background: #eeeeee; padding: 12px 5%; font-family: Courier New, Courier, monospace; font-weight: bold; line-height: 1.2em; border: 1px dashed gray; font-size: 14px;text-align: left;'>`, `</div>`],
-      color: [`<span style="font-family: Courier New, Courier, monospace; font-weight: bold; color: #%COLOR%">`, `</span>`],
-      colorPlain: [`<span style="color: #%COLOR%">`, `</span>`],
-      
-    }
-  },
-  {
-    name: "basic",
-    title: "Basic HTML",
-
-    display: {
-      para: [`<p>`, `</p>`],
-      log: [`<p class="spoiler">`, `</p>`],
-      color: [`<span class="%CLASS%" style="color: #%COLOR%">`, `</span>`],
-      lineStart: ` `,
-    },
-    copy: {
-      para: [`<p>`, `</p>`],
-      log: [`<p class="spoiler">`, `</p>`],
-      color: [`<span class="%CLASS%" style="color: #%COLOR%">`, `</span>`],
-      lineStart: ` `,
-    },
   },
   {
     name: "renpy",
@@ -428,6 +411,41 @@ let outputStyles = [
       lineEnd: "",
     }
   },
+  {
+    name: "tumblr",
+    title: "Tumblr",
+
+    display: {
+      para: [`<p>`, `</p>`],
+      log: [`<p class="npf_chat"><b>`, `</b></p>`],
+      color: [`<span style="color: #%COLOR%">`, `</span>`],
+      
+    },
+    copy: {
+      para: [`<p>`, `</p>`],
+      log: [`<p class="npf_chat"><b>`, `</b></p>`],
+      color: [`<span style="color: #%COLOR%">`, `</span>`],
+      
+    }
+  },
+  // {
+  //   name: "pestermaker",
+  //   title: "No Formatting",
+
+  //   display: {
+  //     para: [`<p>`, `</p>`],
+  //     log: [`<p>`, `</p>`],
+  //     color: [`<span style="color: #%COLOR%">`, `</span>`],
+      
+  //   },
+  //   copy: {
+  //     para: [``, ``],
+  //     log: [``, ``],
+  //     color: [`<span style="color: #%COLOR%">`, `</span>`],
+  //     lineEnd: "",
+  //   }
+  // },
+
 
 
   // Custom Display Style
@@ -710,14 +728,26 @@ const convertWork = output => {
   const workDiv = document.querySelector("#work > div")
   const outputArea = document.querySelector("#mainOutput")
 
+  // Title for Copy Output popup
   document.getElementById("styleTitle").innerText = selectedStyle.title
 
+  // Set work Div HTML
   workDiv.innerHTML = ""
   workDiv.className = selectedStyle.name
   workDiv.id = selectedStyle.htmlid ?? selectedStyle.name
 
+  // Convert Work
   workDiv.innerHTML = replaceTextWithStyle(output, selectedStyle.display)
   outputArea.value = replaceTextWithStyle(output, selectedStyle.copy)
+  
+  // For PesterWriter
+  currentPWlog = replaceTextWithStyle(output, {
+      para: [``, ``],
+      log: [``, ``],
+      color: [`<span style="color: #%COLOR%">`, `</span>`],
+      lineEnd: "",
+    }
+  )
 
   // Show hints
   document.querySelectorAll("#hints > div").forEach(hint => {
