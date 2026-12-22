@@ -460,9 +460,12 @@ That's what I'VE been saying!!!</textarea>
             <label>Set Font Size</label> <input 
               onkeyup="setWContentStyle('font-size', this.value + `px`)" 
               type="text" value="24"> 
-            <label>Set Padding</label> <input 
+            <label>Set Side Padding</label> <input 
               onkeyup="setWContentStyle('padding', this.value.replace(/(\d+)/g, `$1px`))" 
               type="text" value="64">
+            <label>Set Bottom Padding</label> <input 
+              onkeyup="setWContentStyle('padding-bottom', this.value.replace(/(\d+)/g, `$1px`))" 
+              type="text" value="58">
             <label>Set Background Color</label> <input 
               onchange="setWContentStyle('background-color', this.value, `writer`)" 
               type="color" value="#808080">

@@ -81,7 +81,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const setShownLines = (aniamteLine) => {
-	populateWriter()
+	populateWriter() // Remake everything
 	let lines = document.querySelectorAll("#writerContent > div")
 	lines.forEach((line, i) => {
 		if (i == linesShown - 1 && speed > 0 && aniamteLine) typeText(line)
